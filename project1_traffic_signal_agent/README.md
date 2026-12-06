@@ -88,12 +88,3 @@ A one-hour simulation runs with three traffic periods: North–South rush, then 
 ```bash
 python traffic_agent.py     # Python 3.8+, matplotlib optional (for the chart)
 ```
-
-## 6. Likely viva questions
-
-- **What type of agent is this?** A hybrid agent: simple reflex rules plus a model-based, utility-based layer. It keeps internal state (the learned arrival rates).
-- **Where is the "model"?** It predicts how the queues will change over the next 15 s for each action, using learned arrival rates and the known discharge rate.
-- **Why not only rules ("switch if the other queue is longer")?** Such rules ignore the yellow-time cost of switching and how fast each queue is growing. Utility compares the actual predicted waiting.
-- **Why is there a minimum green and a maximum red?** Minimum green stops the lights flickering and allows for driver reaction time. Maximum red guarantees fairness.
-- **Is the environment deterministic?** No. Arrivals are random, which makes it stochastic. The agent re-decides every second, so its prediction errors get corrected.
-- **How would it get queue lengths in reality?** From CCTV with vehicle detection (e.g. YOLO), inductive loops or radar sensors.
