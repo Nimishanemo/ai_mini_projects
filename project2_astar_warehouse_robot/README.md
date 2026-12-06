@@ -112,11 +112,3 @@ python warehouse_robot.py         # full demo + evaluation
 python warehouse_robot.py A F     # path between any two items (A, B, C, D2, E, F, G)
 ```
 Python 3.8+. matplotlib is optional and draws the comparison picture.
-
-## 8. Likely viva questions
-
-- **Why A\* and not AO\*?** Path finding is an OR problem: at each cell the robot picks one move. AO\* is for AND-OR problems, where a task breaks into sub-tasks that must all be solved.
-- **Why Manhattan distance and not Euclidean?** The robot moves only in 4 directions, so Manhattan distance is the tightest admissible estimate. Euclidean is also admissible but weaker, so A\* would expand more nodes.
-- **What happens if you multiply h by 3?** It would overestimate (not admissible). A\* would search faster but could return a costlier path, behaving more like Greedy.
-- **Why did BFS fail?** BFS minimises the number of moves, not the cost. It happily walks through congested and wet cells.
-- **How is the multi-item order solved?** With A\* costs between all pairs of stops, then trying all permutations (a small travelling-salesman problem). For many items you would use a heuristic such as nearest neighbour.
